@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# Sudeesh Kumar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal developer portfolio built with **Next.js**, **React**, **TypeScript**, **GSAP**, and **Lenis**.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **Animations & Smooth Scroll:** GSAP (`ScrollTrigger`) & Lenis
+- **Icons:** Lucide React
+- **Contact Form:** Web3Forms
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Install dependencies
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Configure environment variables
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+Create a `.env.local` file in the project root (ignored by Git) and add your Web3Forms access key:
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```env
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
 ```
+
+### 3. Run the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
+
+| Script                 | Description                             |
+| ---------------------- | --------------------------------------- |
+| `npm run dev`          | Start the Next.js development server    |
+| `npm run build`        | Build the production app into `.next`   |
+| `npm run start`        | Start the production Next.js server     |
+| `npm run lint`         | Run ESLint across the codebase          |
+| `npm run format`       | Format files locally using Prettier     |
+| `npm run format:check` | Check formatting locally using Prettier |
+
+> **Note on Formatting:** Prettier is configured for local use only—`.prettierrc`, `.prettierignore`, and `.vscode/settings.json` are excluded in `.gitignore`. On a fresh clone, install Prettier locally without modifying `package.json` using `npm install --no-save prettier`.
+
+## Deployment (Vercel)
+
+This repository includes a `vercel.json` configured for Next.js:
+
+- `framework`: `nextjs`
+- `buildCommand`: `npm run build`
+- `outputDirectory`: `.next`
+
+Before deploying, add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in **Vercel Dashboard → Project Settings → Environment Variables** so the contact form works in production.

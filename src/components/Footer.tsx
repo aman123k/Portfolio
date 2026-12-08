@@ -407,9 +407,9 @@ export const Footer: React.FC = () => {
           color: "var(--text-muted)",
         }}
       >
-        <p>© 2026 Sudeesh Kumar. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Sudeesh Kumar. All rights reserved.</p>
         <p style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-          Designed and built with React & 🧡
+          Designed and built with Next.js & 🧡
         </p>
       </div>
 
