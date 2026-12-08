@@ -26,11 +26,7 @@ export const Experience: React.FC = () => {
           },
         });
 
-        tl.fromTo(
-          marker,
-          { scale: 0 },
-          { scale: 1, duration: 0.5, ease: "back.out(2)" },
-        ).fromTo(
+        tl.fromTo(marker, { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }).fromTo(
           content,
           { opacity: 0, x: 40 },
           { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
@@ -147,9 +143,7 @@ export const Experience: React.FC = () => {
     >
       {/* Title */}
       <div style={{ textAlign: "center", marginBottom: "60px" }}>
-        <h2
-          style={{ fontSize: "clamp(30px, 4vw, 42px)", marginBottom: "16px" }}
-        >
+        <h2 style={{ fontSize: "clamp(30px, 4vw, 42px)", marginBottom: "16px" }}>
           Work <span className="text-gradient">Experience</span>
         </h2>
         <p
@@ -161,8 +155,8 @@ export const Experience: React.FC = () => {
             lineHeight: 1.6,
           }}
         >
-          My professional track record as a Full Stack and Frontend Engineer,
-          building scalable, high-performance production applications.
+          My professional track record as a Full Stack and Frontend Engineer, building scalable,
+          high-performance production applications.
         </p>
       </div>
 
@@ -307,10 +301,7 @@ export const Experience: React.FC = () => {
 
                   {job.projects && (
                     <div className="job-projects">
-                      <span
-                        className="job-projects-label"
-                        style={{ color: job.borderColor }}
-                      >
+                      <span className="job-projects-label" style={{ color: job.borderColor }}>
                         Shipped at {job.company}
                       </span>
                       <div className="job-projects-list">
@@ -385,8 +376,8 @@ export const Experience: React.FC = () => {
                 textAlign: "left",
               }}
             >
-              Specialized in engineering full-stack products with rich visuals,
-              interactive animations, and optimized load times.
+              Specialized in engineering full-stack products with rich visuals, interactive
+              animations, and optimized load times.
             </p>
           </div>
         </div>

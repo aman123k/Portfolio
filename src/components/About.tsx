@@ -132,27 +132,9 @@ export const About: React.FC = () => {
               stroke="currentColor"
               strokeWidth="2"
             >
-              <ellipse
-                cx="12"
-                cy="12"
-                rx="10"
-                ry="3.8"
-                transform="rotate(30 12 12)"
-              />
-              <ellipse
-                cx="12"
-                cy="12"
-                rx="10"
-                ry="3.8"
-                transform="rotate(90 12 12)"
-              />
-              <ellipse
-                cx="12"
-                cy="12"
-                rx="10"
-                ry="3.8"
-                transform="rotate(150 12 12)"
-              />
+              <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(30 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(90 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(150 12 12)" />
               <circle cx="12" cy="12" r="2" fill="currentColor" />
             </svg>
           </div>
@@ -213,12 +195,11 @@ export const About: React.FC = () => {
               opacity: 0.95,
             }}
           >
-            I am a Full Stack Engineer with 3+ years of experience and 30+
-            production projects across 4 tech companies. At The Gold
-            Technologies I architected a multi-tenant Inventory SaaS, designed a
-            reusable headless CMS that now runs 10 client admin portals, and
-            shipped platforms like Counsel India and the Indian Chamber of
-            Construction Industry website.
+            I am a Full Stack Engineer with 3+ years of experience and 30+ production projects
+            across 4 tech companies. At The Gold Technologies I architected a multi-tenant Inventory
+            SaaS, designed a reusable headless CMS that now runs 10 client admin portals, and
+            shipped platforms like Counsel India and the Indian Chamber of Construction Industry
+            website.
           </p>
 
           <p
@@ -230,10 +211,9 @@ export const About: React.FC = () => {
               opacity: 0.95,
             }}
           >
-            I work across the whole stack: Next.js and React on the front,
-            Node.js, Prisma, and PostgreSQL behind it, with RBAC, Socket.io, and
-            CI/CD wired in. I care about clean code, fast page loads, and
-            interfaces that feel alive, and I approach every problem the same
+            I work across the whole stack: Next.js and React on the front, Node.js, Prisma, and
+            PostgreSQL behind it, with RBAC, Socket.io, and CI/CD wired in. I care about clean code,
+            fast page loads, and interfaces that feel alive, and I approach every problem the same
             way: ship it well or don't ship it.
           </p>
 
@@ -271,9 +251,7 @@ export const About: React.FC = () => {
                 >
                   {stat.label}
                 </h4>
-                <p style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-                  {stat.desc}
-                </p>
+                <p style={{ fontSize: "12px", color: "var(--text-muted)" }}>{stat.desc}</p>
               </div>
             ))}
           </div>

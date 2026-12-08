@@ -44,9 +44,7 @@ export const viewport: Viewport = {
 // Applies the saved theme before first paint to avoid a light/dark flash
 const themeScript = `try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")==="dark"?"dark":"light")}catch(e){}`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"

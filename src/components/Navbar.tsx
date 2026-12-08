@@ -224,12 +224,8 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                 padding: "8px 0",
                 borderBottom: "1.5px solid var(--bg-tertiary)",
               }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "var(--accent-primary)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "var(--text-main)")
-              }
+              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-primary)")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-main)")}
             >
               {link.name}
             </a>

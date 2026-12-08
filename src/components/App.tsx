@@ -100,9 +100,7 @@ function App() {
       }
     };
 
-    const interactiveElements = document.querySelectorAll(
-      "a, button, input, textarea",
-    );
+    const interactiveElements = document.querySelectorAll("a, button, input, textarea");
     interactiveElements.forEach((el) => {
       el.addEventListener("mouseenter", handleMouseEnter);
       el.addEventListener("mouseleave", handleMouseLeave);

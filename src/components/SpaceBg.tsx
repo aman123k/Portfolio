@@ -118,16 +118,14 @@ export const SpaceBg: React.FC = () => {
           // 1. Core bulge stars (densely packed center)
           distance = Math.pow(Math.random(), 2) * maxRadius * 0.18;
           angle = Math.random() * 2 * Math.PI;
-          colorPrefix =
-            Math.random() > 0.45 ? galaxyColorTemps[2] : galaxyColorTemps[3];
+          colorPrefix = Math.random() > 0.45 ? galaxyColorTemps[2] : galaxyColorTemps[3];
         } else if (randType < 0.85) {
           // 2. Main spiral arm stars
           distance = Math.pow(Math.random(), 1.4) * maxRadius;
           const arm = i % numArms;
           const armAngle = (arm * 2 * Math.PI) / numArms;
           // Moderate dispersion for natural arm thickness
-          const dispersion =
-            (Math.random() - 0.5) * (0.24 + 40 / (distance + 10));
+          const dispersion = (Math.random() - 0.5) * (0.24 + 40 / (distance + 10));
           angle = armAngle + dispersion;
 
           const colorRand = Math.random();
@@ -140,8 +138,7 @@ export const SpaceBg: React.FC = () => {
           // 3. Ambient disk stars (fills the gaps between arms with a faint glow)
           distance = Math.pow(Math.random(), 1.2) * maxRadius;
           angle = Math.random() * 2 * Math.PI;
-          colorPrefix =
-            Math.random() > 0.5 ? galaxyColorTemps[1] : galaxyColorTemps[3];
+          colorPrefix = Math.random() > 0.5 ? galaxyColorTemps[1] : galaxyColorTemps[3];
         }
 
         galaxyStars.push({
@@ -150,9 +147,7 @@ export const SpaceBg: React.FC = () => {
           speed: 0.7 + Math.random() * 0.5,
           size: 0.35 + Math.random() * 1.8 * (1 - distance / maxRadius),
           color: colorPrefix,
-          opacity:
-            (randType >= 0.85 ? 0.08 : 0.15) +
-            (1 - distance / maxRadius) * 0.85,
+          opacity: (randType >= 0.85 ? 0.08 : 0.15) + (1 - distance / maxRadius) * 0.85,
         });
       }
     };
@@ -299,8 +294,7 @@ export const SpaceBg: React.FC = () => {
 
         // Calculate the current angle: static base angle + spiral arm twist + global rotation
         // Using a uniform rotation speed keeps the spiral arm structure intact forever
-        const angle =
-          gs.angle + gs.distance * spiralFactor + t * baseRotationSpeed;
+        const angle = gs.angle + gs.distance * spiralFactor + t * baseRotationSpeed;
 
         const tiltFactor = 0.35; // compress Y for 3D tilted disk effect
         const galaxyRotation = -0.4; // rotation of the galaxy disk on the screen
@@ -349,10 +343,7 @@ export const SpaceBg: React.FC = () => {
         const tailY = ss.y - (ss.vy / mag) * ss.length;
         const grad = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
         grad.addColorStop(0, "rgba(255,255,255,0)");
-        grad.addColorStop(
-          0.6,
-          `rgba(255,255,255,${(ss.opacity * 0.5).toFixed(3)})`,
-        );
+        grad.addColorStop(0.6, `rgba(255,255,255,${(ss.opacity * 0.5).toFixed(3)})`);
         grad.addColorStop(1, `rgba(255,255,255,${ss.opacity.toFixed(3)})`);
         ctx.beginPath();
         ctx.moveTo(tailX, tailY);

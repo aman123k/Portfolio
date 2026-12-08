@@ -249,11 +249,9 @@ export const Skills: React.FC = () => {
         >
           My <span className="text-gradient">Skills</span>
         </h2>
-        <p
-          style={{ color: "var(--text-main)", opacity: 0.85, fontSize: "15px" }}
-        >
-          The stack behind 30+ production apps: SaaS platforms, headless CMS
-          portals, and client websites.
+        <p style={{ color: "var(--text-main)", opacity: 0.85, fontSize: "15px" }}>
+          The stack behind 30+ production apps: SaaS platforms, headless CMS portals, and client
+          websites.
         </p>
       </div>
 
@@ -281,10 +279,8 @@ const SkillRow: React.FC<{
     <div
       style={{
         overflow: "hidden",
-        maskImage:
-          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
       }}
     >
       <div

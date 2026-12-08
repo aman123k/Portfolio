@@ -366,7 +366,10 @@ const INITIAL_VISIBLE = 9;
 const MAX_TECH = 3;
 
 const hostOf = (url: string) =>
-  url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+  url
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/\/.*$/, "");
 
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const extraTech = project.tech.length - MAX_TECH;
@@ -563,8 +566,8 @@ export const Projects: React.FC = () => {
           My <span className="text-gradient">Projects</span>
         </h2>
         <p className="pj-sub">
-          Production SaaS, headless CMS platforms, and client websites shipped
-          end-to-end, plus a few personal builds.
+          Production SaaS, headless CMS platforms, and client websites shipped end-to-end, plus a
+          few personal builds.
         </p>
 
         <div className="pj-filters" role="tablist" aria-label="Project type">
@@ -594,11 +597,7 @@ export const Projects: React.FC = () => {
       {/* Footer actions */}
       <div className="pj-footer">
         {hiddenCount > 0 && (
-          <button
-            type="button"
-            className="pj-more"
-            onClick={() => setExpanded(true)}
-          >
+          <button type="button" className="pj-more" onClick={() => setExpanded(true)}>
             Show {hiddenCount} more
           </button>
         )}

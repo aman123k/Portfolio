@@ -218,8 +218,7 @@ export const Hero: React.FC = () => {
                 transition: "all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform =
-                  "translateY(-4px) scale(1.05)";
+                e.currentTarget.style.transform = "translateY(-4px) scale(1.05)";
                 e.currentTarget.style.boxShadow = "0 8px 16px rgba(0,0,0,0.1)";
               }}
               onMouseLeave={(e) => {
@@ -261,10 +260,9 @@ export const Hero: React.FC = () => {
             opacity: 0.9,
           }}
         >
-          Full Stack Engineer at The Gold Technologies with 3+ years of
-          experience. I build multi-tenant SaaS, headless CMS platforms, and
-          fast client websites with React, Next.js, Node.js, Prisma, and
-          TypeScript.
+          Full Stack Engineer at The Gold Technologies with 3+ years of experience. I build
+          multi-tenant SaaS, headless CMS platforms, and fast client websites with React, Next.js,
+          Node.js, Prisma, and TypeScript.
         </p>
 
         {/* CTAs */}
@@ -294,8 +292,7 @@ export const Hero: React.FC = () => {
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.boxShadow =
-                "0 12px 24px rgba(255, 122, 0, 0.35)";
+              e.currentTarget.style.boxShadow = "0 12px 24px rgba(255, 122, 0, 0.35)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "none";

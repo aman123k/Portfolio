@@ -38,10 +38,7 @@ export const ParticlesBg: React.FC = () => {
           vx: (Math.random() - 0.5) * 0.4,
           vy: (Math.random() - 0.5) * 0.4,
           radius: Math.random() * 2 + 1,
-          color:
-            Math.random() > 0.5
-              ? "rgba(0, 229, 255, 0.4)"
-              : "rgba(157, 78, 221, 0.4)",
+          color: Math.random() > 0.5 ? "rgba(0, 229, 255, 0.4)" : "rgba(157, 78, 221, 0.4)",
         });
       }
     };
