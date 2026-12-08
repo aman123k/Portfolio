@@ -40,9 +40,9 @@ export const About: React.FC = () => {
 
   const stats = [
     {
-      value: "5+",
-      label: "Education",
-      desc: "Certifications & Degrees",
+      value: "10",
+      label: "CMS Portals",
+      desc: "Built & Shipped",
     },
     {
       value: "3+ Years",
@@ -213,11 +213,12 @@ export const About: React.FC = () => {
               opacity: 0.95,
             }}
           >
-            I am a Full Stack Engineer with over 3 years of experience building
-            scalable SaaS applications, CMS platforms, e-commerce solutions, and
-            real-time systems. Currently working at The Gold Technologies, where
-            I build high-performance modern web architectures using React,
-            Next.js, Remix, Node.js, and TypeScript.
+            I am a Full Stack Engineer with 3+ years of experience and 30+
+            production projects across 4 tech companies. At The Gold
+            Technologies I architected a multi-tenant Inventory SaaS, designed a
+            reusable headless CMS that now runs 10 client admin portals, and
+            shipped platforms like Counsel India and the Indian Chamber of
+            Construction Industry website.
           </p>
 
           <p
@@ -229,10 +230,11 @@ export const About: React.FC = () => {
               opacity: 0.95,
             }}
           >
-            I care deeply about clean code, fast page loads, and interfaces that
-            feel alive. Whether it's a GSAP animation, a complex form wizard, or
-            a real-time socket feature, I approach every problem the same way —
-            ship it well or don't ship it.
+            I work across the whole stack: Next.js and React on the front,
+            Node.js, Prisma, and PostgreSQL behind it, with RBAC, Socket.io, and
+            CI/CD wired in. I care about clean code, fast page loads, and
+            interfaces that feel alive, and I approach every problem the same
+            way: ship it well or don't ship it.
           </p>
 
           {/* Stats Row */}

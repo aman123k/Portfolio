@@ -44,17 +44,17 @@ const PROJECTS: Project[] = [
     title: "Counsel India",
     org: TGT,
     kind: "website",
-    desc: "Rebuilt a psychology-education platform serving 200,000+ learners: 40+ pages covering courses, counsellor network, blogs, podcasts, and interactive personality & mental-health tests — all content and SEO driven by a custom admin API.",
+    desc: "Rebuilt a psychology-education platform serving 200,000+ learners: 40+ pages covering courses, counsellor network, blogs, podcasts, and interactive personality & mental-health tests. All content and SEO come from a custom admin API.",
     tech: ["Next.js", "TypeScript", "REST APIs", "Dynamic SEO"],
     github: `${TGT_GH}/counselIndia`,
     demo: "https://counsel-india.vercel.app/",
     image: "/counselindia.webp",
   },
   {
-    title: "ICCI — Indian Chamber of Construction Industry",
+    title: "ICCI",
     org: TGT,
     kind: "website",
-    desc: "Official website for a national industry chamber with a hero slider, leadership rosters, events, news, membership applications, and downloadable brochures — every section editable from its companion CMS and deployed through GitHub Actions.",
+    desc: "Official website of the Indian Chamber of Construction Industry with a hero slider, leadership rosters, events, news, membership applications, and downloadable brochures. Every section is editable from its companion CMS, and it deploys through GitHub Actions.",
     tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "GitHub Actions"],
     github: `${TGT_GH}/icci`,
     demo: "https://icci.co.in/",
@@ -134,7 +134,7 @@ const PROJECTS: Project[] = [
     title: "Lubricon Specialities CMS",
     org: TGT,
     kind: "cms",
-    desc: "Admin CMS powering the Lubricon website — product ranges, page content, SEO, and technical-audit / enquiry submissions managed from one dashboard.",
+    desc: "Admin CMS for the Lubricon website. Manages product ranges, page content, SEO, and technical-audit and enquiry submissions from one dashboard.",
     tech: ["Next.js", "Prisma", "PostgreSQL", "NextAuth", "Cloudinary"],
     demo: "https://cms.lubriconindia.com/login",
     image: "/lubricon-cms.webp",
@@ -152,7 +152,7 @@ const PROJECTS: Project[] = [
     title: "Jai Deva Oil Co. CMS",
     org: TGT,
     kind: "cms",
-    desc: "Admin portal for the Jai Deva Oil Co. site — multi-brand product management, page content and SEO, partner onboarding, and customer enquiries.",
+    desc: "Admin portal for the Jai Deva Oil Co. site, covering multi-brand products, page content and SEO, partner onboarding, and customer enquiries.",
     tech: ["Next.js", "Prisma", "PostgreSQL", "NextAuth", "Cloudinary"],
     demo: "https://cms.jaidevaoilco.com/login",
     image: "/jaideva-cms.webp",
@@ -362,8 +362,8 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "cms", label: "CMS & Admin" },
 ];
 
-const INITIAL_VISIBLE = 8;
-const MAX_TECH = 4;
+const INITIAL_VISIBLE = 9;
+const MAX_TECH = 3;
 
 const hostOf = (url: string) =>
   url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
@@ -372,68 +372,58 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const extraTech = project.tech.length - MAX_TECH;
 
   return (
-    <article
-      className="pj-card glass-panel"
-    >
-      {/* Preview */}
-      <div className="pj-media">
-        <div className="pj-browser-bar">
-          <span className="pj-dot" style={{ background: "#ff5f56" }} />
-          <span className="pj-dot" style={{ background: "#ffbd2e" }} />
-          <span className="pj-dot" style={{ background: "#27c93f" }} />
-          <span className="pj-url">
-            {project.demo ? hostOf(project.demo) : "private deployment"}
-          </span>
-        </div>
+    <article className="pj-card">
+      {/* Preview: inset, rounded screenshot frame */}
+      <div className="pj-shot">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            decoding="async"
+            width={800}
+            height={500}
+          />
+        ) : (
+          <div className="pj-placeholder" aria-hidden="true">
+            <span className="pj-placeholder-initials">
+              {project.title
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join("")}
+            </span>
+            <span className="pj-placeholder-note">
+              <Lock size={12} /> Client-private build
+            </span>
+          </div>
+        )}
 
-        <div className="pj-shot">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              loading="lazy"
-              decoding="async"
-              width={800}
-              height={500}
-            />
-          ) : (
-            <div className="pj-placeholder" aria-hidden="true">
-              <span className="pj-placeholder-initials">
-                {project.title
-                  .split(/\s+/)
-                  .slice(0, 2)
-                  .map((w) => w[0])
-                  .join("")}
-              </span>
-              <span className="pj-placeholder-note">
-                <Lock size={12} /> Client-private build
-              </span>
-            </div>
-          )}
-
-          {project.demo && (
-            <a
-              className="pj-overlay"
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live site`}
-            >
-              <span className="pj-overlay-btn">
-                Visit live <ArrowUpRight size={16} />
-              </span>
-            </a>
-          )}
-        </div>
-
-        <span className={`pj-kind pj-kind-${project.kind}`}>
-          {KIND_LABEL[project.kind]}
-        </span>
+        {project.demo && (
+          <a
+            className="pj-overlay"
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.title} live site`}
+          >
+            <span className="pj-overlay-btn">
+              Visit site <ArrowUpRight size={15} />
+            </span>
+          </a>
+        )}
       </div>
 
       {/* Body */}
       <div className="pj-body">
-        <span className="pj-org">{project.org}</span>
+        <div className="pj-meta">
+          <span className={`pj-kind pj-kind-${project.kind}`}>
+            <span className="pj-kind-dot" />
+            {KIND_LABEL[project.kind]}
+          </span>
+          <span className="pj-org">{project.org}</span>
+        </div>
+
         <h3 className="pj-title">{project.title}</h3>
         <p className="pj-desc">{project.desc}</p>
 
@@ -444,27 +434,36 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           {extraTech > 0 && <li className="pj-tech-more">+{extraTech}</li>}
         </ul>
 
-        <div className="pj-actions">
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pj-link pj-link-primary"
-            >
-              Live <ArrowUpRight size={14} />
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pj-link"
-            >
-              <Code2 size={14} /> Code
-            </a>
-          )}
+        <div className="pj-footer-row">
+          <span className="pj-host">
+            {project.demo ? hostOf(project.demo) : "Private deployment"}
+          </span>
+          <div className="pj-actions">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pj-icon-link"
+                aria-label={`${project.title} source code`}
+                title="Source code"
+              >
+                <Code2 size={16} />
+              </a>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pj-icon-link pj-icon-link-primary"
+                aria-label={`Open ${project.title} live site`}
+                title="Live site"
+              >
+                <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
@@ -565,7 +564,7 @@ export const Projects: React.FC = () => {
         </h2>
         <p className="pj-sub">
           Production SaaS, headless CMS platforms, and client websites shipped
-          end-to-end — plus a few personal builds.
+          end-to-end, plus a few personal builds.
         </p>
 
         <div className="pj-filters" role="tablist" aria-label="Project type">
@@ -708,68 +707,44 @@ export const Projects: React.FC = () => {
         .pj-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 26px;
+          gap: 24px;
           grid-auto-flow: dense;
         }
 
         .pj-card {
-          position: relative;
           display: flex;
           flex-direction: column;
-          border-radius: 22px;
-          overflow: hidden;
-          border: 1.5px solid var(--border-color);
+          padding: 12px;
+          border-radius: 20px;
           background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          box-shadow: var(--shadow-soft);
           transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
             border-color 0.35s ease, box-shadow 0.35s ease;
         }
         .pj-card:hover {
-          transform: translateY(-6px);
+          transform: translateY(-4px);
           border-color: var(--border-hover);
           box-shadow: var(--shadow-medium);
         }
 
-        .pj-media {
-          position: relative;
-          border-bottom: 1.5px solid var(--border-color);
-        }
-        .pj-browser-bar {
-          height: 28px;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 0 12px;
-          background: var(--bg-tertiary);
-          border-bottom: 1.5px solid var(--border-color);
-        }
-        .pj-dot { width: 8px; height: 8px; border-radius: 50%; }
-        .pj-url {
-          margin: 0 auto;
-          max-width: 60%;
-          font-size: 10.5px;
-          color: var(--text-muted);
-          background: var(--bg-secondary);
-          border: 1px solid var(--border-color);
-          border-radius: 4px;
-          padding: 2px 16px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
         .pj-shot {
           position: relative;
           aspect-ratio: 16 / 10;
           overflow: hidden;
+          border-radius: 12px;
           background: var(--bg-tertiary);
+          border: 1px solid var(--border-color);
         }
         .pj-shot img {
+          display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: top;
+          object-position: top center;
           transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        .pj-card:hover .pj-shot img { transform: scale(1.05); }
+        .pj-card:hover .pj-shot img { transform: scale(1.04); }
 
         .pj-placeholder {
           width: 100%;
@@ -778,20 +753,18 @@ export const Projects: React.FC = () => {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 12px;
+          gap: 10px;
           background:
             radial-gradient(circle at 30% 20%, var(--accent-light), transparent 60%),
             linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
         }
         .pj-placeholder-initials {
           font-family: var(--font-heading);
-          font-size: 56px;
+          font-size: 52px;
           font-weight: 900;
           letter-spacing: -2px;
-          background: var(--accent-gradient);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
+          color: var(--text-highlight);
+          opacity: 0.85;
         }
         .pj-placeholder-note {
           display: inline-flex;
@@ -808,9 +781,10 @@ export const Projects: React.FC = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(15, 23, 42, 0.45);
+          background: rgba(15, 23, 42, 0.4);
+          backdrop-filter: blur(2px);
           opacity: 0;
-          transition: opacity 0.35s ease;
+          transition: opacity 0.3s ease;
         }
         .pj-card:hover .pj-overlay,
         .pj-overlay:focus-visible { opacity: 1; }
@@ -818,114 +792,153 @@ export const Projects: React.FC = () => {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 10px 20px;
+          padding: 9px 18px;
           border-radius: 100px;
           background: #fff;
           color: #0f172a;
           font-weight: 700;
-          font-size: 14px;
-          transform: translateY(8px);
-          transition: transform 0.35s ease;
+          font-size: 13.5px;
+          transform: translateY(6px);
+          transition: transform 0.3s ease;
         }
         .pj-card:hover .pj-overlay-btn { transform: translateY(0); }
-
-        .pj-kind {
-          position: absolute;
-          bottom: 12px;
-          left: 12px;
-          z-index: 1;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.4px;
-          padding: 4px 10px;
-          border-radius: 100px;
-          color: #fff;
-          backdrop-filter: blur(6px);
-          pointer-events: none;
-        }
-        .pj-kind-website { background: rgba(255, 122, 0, 0.9); }
-        .pj-kind-cms { background: rgba(124, 58, 237, 0.9); }
-        .pj-kind-saas { background: rgba(8, 145, 178, 0.9); }
-        .pj-kind-personal { background: rgba(22, 163, 74, 0.9); }
 
         .pj-body {
           display: flex;
           flex-direction: column;
           flex-grow: 1;
-          padding: 22px 22px 20px;
+          padding: 16px 8px 4px;
           text-align: left;
         }
-        .pj-org {
-          font-family: var(--font-mono);
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          color: var(--text-muted);
-          margin-bottom: 6px;
+
+        .pj-meta {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 10px;
+          min-width: 0;
         }
+        .pj-kind {
+          --kind: #64748b;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+          padding: 3px 10px 3px 8px;
+          border-radius: 100px;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: var(--text-highlight);
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-color);
+        }
+        .pj-kind-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--kind);
+        }
+        .pj-kind-website { --kind: #3b82f6; }
+        .pj-kind-cms { --kind: #8b5cf6; }
+        .pj-kind-saas { --kind: #14b8a6; }
+        .pj-kind-personal { --kind: #22c55e; }
+
+        .pj-org {
+          font-size: 12px;
+          color: var(--text-muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
         .pj-title {
-          font-size: 19px;
+          font-size: 18px;
           font-weight: 800;
           line-height: 1.3;
           color: var(--text-highlight);
-          margin-bottom: 10px;
+          margin-bottom: 8px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .pj-desc {
           font-size: 13.5px;
           line-height: 1.6;
           color: var(--text-main);
-          margin-bottom: 18px;
+          margin-bottom: 16px;
           display: -webkit-box;
-          -webkit-line-clamp: 3;
+          -webkit-line-clamp: 2;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+
         .pj-tech {
           list-style: none;
           display: flex;
           flex-wrap: wrap;
           gap: 6px;
           padding: 0;
-          margin: 0 0 18px;
+          margin: 0 0 16px;
         }
         .pj-tech li {
-          font-size: 11px;
-          font-weight: 700;
-          padding: 4px 10px;
+          font-size: 11.5px;
+          font-weight: 600;
+          padding: 3px 9px;
           border-radius: 6px;
           background: var(--bg-tertiary);
           color: var(--text-main);
+          border: 1px solid var(--border-color);
         }
-        .pj-tech .pj-tech-more { color: var(--accent-primary); background: var(--accent-light); }
+        .pj-tech .pj-tech-more { color: var(--text-muted); }
 
-        .pj-actions {
+        .pj-footer-row {
           display: flex;
-          gap: 10px;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
           margin-top: auto;
-          padding-top: 16px;
+          padding-top: 14px;
           border-top: 1px solid var(--border-color);
         }
-        .pj-link {
+        .pj-host {
+          font-family: var(--font-mono);
+          font-size: 11.5px;
+          color: var(--text-muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          min-width: 0;
+        }
+        .pj-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .pj-icon-link {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          padding: 7px 14px;
-          border-radius: 100px;
-          font-size: 13px;
-          font-weight: 700;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
           color: var(--text-main);
-          border: 1.5px solid var(--border-color);
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-color);
           transition: all 0.25s ease;
         }
-        .pj-link:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
-        .pj-link-primary {
-          color: #fff;
-          border-color: transparent;
-          background: var(--accent-gradient);
-          box-shadow: var(--shadow-accent);
+        .pj-icon-link:hover {
+          color: var(--text-highlight);
+          border-color: var(--text-muted);
         }
-        .pj-link-primary:hover { color: #fff; border-color: transparent; transform: translateY(-1px); }
+        .pj-icon-link-primary,
+        .pj-icon-link-primary:hover {
+          color: #ffffff;
+          background: #0f172a;
+          border-color: #0f172a;
+        }
+        [data-theme="dark"] .pj-icon-link-primary,
+        [data-theme="dark"] .pj-icon-link-primary:hover {
+          color: #0f172a;
+          background: #ffffff;
+          border-color: #ffffff;
+        }
+        .pj-icon-link-primary:hover { transform: rotate(45deg); }
 
         .pj-footer {
           display: flex;

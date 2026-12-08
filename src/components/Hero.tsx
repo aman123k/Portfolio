@@ -261,9 +261,10 @@ export const Hero: React.FC = () => {
             opacity: 0.9,
           }}
         >
-          Full Stack Engineer at The Gold Technologies. I build production SaaS
-          platforms, CMS-driven sites, and real-time apps using React, Next.js,
-          Node.js, and TypeScript.
+          Full Stack Engineer at The Gold Technologies with 3+ years of
+          experience. I build multi-tenant SaaS, headless CMS platforms, and
+          fast client websites with React, Next.js, Node.js, Prisma, and
+          TypeScript.
         </p>
 
         {/* CTAs */}

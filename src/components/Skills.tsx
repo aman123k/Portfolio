@@ -161,6 +161,18 @@ export const Skills: React.FC = () => {
       icon: si("cloudinary", "3448c5"),
     },
     {
+      name: "Directus",
+      proficiency: 80,
+      color: "#6644ff",
+      icon: si("directus", "6644ff"),
+    },
+    {
+      name: "GSAP",
+      proficiency: 85,
+      color: "#88ce02",
+      icon: si("greensock", "88ce02"),
+    },
+    {
       name: "Git",
       proficiency: 88,
       color: "#f05032",
@@ -171,6 +183,12 @@ export const Skills: React.FC = () => {
       proficiency: 90,
       color: "#ffffff",
       icon: si("github", "ffffff"),
+    },
+    {
+      name: "GitHub Actions",
+      proficiency: 82,
+      color: "#2088ff",
+      icon: si("githubactions", "2088ff"),
     },
     {
       name: "Vercel",
@@ -234,8 +252,8 @@ export const Skills: React.FC = () => {
         <p
           style={{ color: "var(--text-main)", opacity: 0.85, fontSize: "15px" }}
         >
-          Stack I've used in real production apps, from day-one startups to
-          multi-client agencies.
+          The stack behind 30+ production apps: SaaS platforms, headless CMS
+          portals, and client websites.
         </p>
       </div>
 

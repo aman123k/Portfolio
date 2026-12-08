@@ -62,12 +62,12 @@ export const Experience: React.FC = () => {
       glowShadow: "0 0 20px rgba(168, 85, 247, 0.45)",
       icon: <Cpu size={16} />,
       details: [
-        "Architected a multi-tenant Inventory Management SaaS end-to-end — tenant isolation, role-based access control (RBAC), super-admin console, subscription plans, trial onboarding, and automated billing.",
+        "Architected a multi-tenant Inventory Management SaaS end-to-end, including tenant isolation, role-based access control (RBAC), a super-admin console, subscription plans, trial onboarding, and automated billing.",
         "Shipped real-time features with Socket.io (live chat support, announcement broadcasting, and an audit-grade System Log of every admin action) plus an Email Campaign module with Markdown templates, scheduled sends, Google OAuth, and React Query.",
-        "Designed a reusable headless-CMS architecture (Next.js App Router, Prisma, PostgreSQL, NextAuth, Cloudinary) and rolled it out across 10 client CMS / admin portals — TGT, ICCI, Counsel India, Encotec, Kumar Power, Kokalachi, Seven Stars, Lubricon, HP Lubricants CFA, and Jai Deva Oil Co. — with section-level page editors, per-page SEO, sitemap/robots control, menu management, and lead inboxes.",
+        "Designed a reusable headless-CMS architecture (Next.js App Router, Prisma, PostgreSQL, NextAuth, Cloudinary) and rolled it out across 10 client CMS and admin portals (TGT, ICCI, Counsel India, Encotec, Kumar Power, Kokalachi, Seven Stars, Lubricon, HP Lubricants CFA, Jai Deva Oil Co.) with section-level page editors, per-page SEO, sitemap and robots control, menu management, and lead inboxes.",
         "Rebuilt Counsel India's psychology-education platform (40+ pages: courses, counsellor network, blogs, personality & mental-health tests) in Next.js and built its Admin portal with staff RBAC, course/batch catalog, admissions, counsellor directory, lead pipelines, and a configurable personality-test engine.",
-        "Built the official Indian Chamber of Construction Industry (ICCI) website and its CMS — leadership rosters, events, news, membership applications with client- and server-side PDF compression — shipped via GitHub Actions CI/CD.",
-        "Delivered 12 production client websites from design hand-off to deployment — Kumar Power, Kokalachi, Jvaharat, Saanvi Gupta, Prerna, Lubricon, HP Lubricants CFA, Jai Deva Oil Co., SK Jewellers, ARCOS, Encotec, Seven Stars — with SEO, Meta API & live gold-rate integrations, WebGL visuals, and GSAP / Framer Motion interactions.",
+        "Built the official Indian Chamber of Construction Industry (ICCI) website and its CMS, covering leadership rosters, events, news, and membership applications with client- and server-side PDF compression, deployed through GitHub Actions CI/CD.",
+        "Delivered 12 production client websites from design hand-off to deployment, including Kumar Power, Kokalachi, Jvaharat, Saanvi Gupta, Prerna, Lubricon, HP Lubricants CFA, Jai Deva Oil Co., SK Jewellers, ARCOS, Encotec, and Seven Stars, with SEO, Meta API and live gold-rate integrations, WebGL visuals, and GSAP and Framer Motion animations.",
       ],
       projects: [
         "Inventory SaaS",

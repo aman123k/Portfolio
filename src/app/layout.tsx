@@ -26,7 +26,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "Sudeesh Kumar | Full Stack Engineer Portfolio",
   description:
-    "Sudeesh Kumar is a Full Stack Engineer with 3+ years of experience building scalable SaaS applications, CMS platforms, and high-performance web apps using React, Next.js, Remix, Node.js, and TypeScript.",
+    "Sudeesh Kumar is a Full Stack Engineer with 3+ years of experience and 30+ production projects: multi-tenant SaaS, headless CMS platforms, and high-performance websites built with React, Next.js, Node.js, Prisma, and TypeScript.",
   openGraph: {
     title: "Sudeesh Kumar | Full Stack Engineer",
     description:
