@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
@@ -48,7 +50,7 @@ export const About: React.FC = () => {
       desc: "Full Stack Development",
     },
     {
-      value: "18+",
+      value: "30+",
       label: "Projects Completed",
       desc: "Production Applications",
     },

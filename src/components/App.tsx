@@ -1,4 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+"use client";
+
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,45 +9,51 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // Components
-import { LightBg } from "./components/LightBg";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Skills } from "./components/Skills";
-import { Experience } from "./components/Experience";
-import { Projects } from "./components/Projects";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
+import { LightBg } from "./LightBg";
+import { Navbar } from "./Navbar";
+import { Hero } from "./Hero";
+import { About } from "./About";
+import { Skills } from "./Skills";
+import { Experience } from "./Experience";
+import { Projects } from "./Projects";
+import { Contact } from "./Contact";
+import { Footer } from "./Footer";
 
 // Dark-mode canvas background is only needed when dark theme is active
-const SpaceBg = lazy(() =>
-  import("./components/SpaceBg").then((m) => ({ default: m.SpaceBg })),
-);
+const SpaceBg = dynamic(() => import("./SpaceBg").then((m) => m.SpaceBg), {
+  ssr: false,
+});
+
+type Theme = "light" | "dark";
+const THEME_EVENT = "themechange";
+
+const getTheme = (): Theme =>
+  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+
+const subscribeTheme = (cb: () => void) => {
+  window.addEventListener(THEME_EVENT, cb);
+  return () => window.removeEventListener(THEME_EVENT, cb);
+};
+
+const setTheme = (theme: Theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    /* storage unavailable */
+  }
+  window.dispatchEvent(new Event(THEME_EVENT));
+};
 
 function App() {
   const cursorRef = useRef<HTMLDivElement | null>(null);
 
-  // Theme state lifted to App level
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    try {
-      return localStorage.getItem("theme") === "dark" ? "dark" : "light";
-    } catch {
-      return "light";
-    }
-  });
-
-  useEffect(() => {
-    // Write theme attributes to HTML
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme]);
+  // Theme lives on <html data-theme>; the inline script in layout.tsx sets it
+  // before paint, and this store keeps React in sync without hydration mismatches.
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
   useEffect(() => {
@@ -164,11 +173,7 @@ function App() {
       <div ref={cursorRef} className="custom-cursor" />
 
       {/* Deep Space Background – Dark Mode only */}
-      {theme === "dark" && (
-        <Suspense fallback={null}>
-          <SpaceBg />
-        </Suspense>
-      )}
+      {theme === "dark" && <SpaceBg />}
 
       {/* Light Mode Sun Background */}
       {theme === "light" && <LightBg />}

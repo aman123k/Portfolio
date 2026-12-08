@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -40,7 +42,17 @@ export const Experience: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const jobs = [
+  const jobs: {
+    company: string;
+    role: string;
+    period: string;
+    location: string;
+    borderColor: string;
+    glowShadow: string;
+    icon: React.ReactNode;
+    details: string[];
+    projects?: string[];
+  }[] = [
     {
       company: "The Gold Technologies",
       role: "Full Stack Engineer",
@@ -50,10 +62,30 @@ export const Experience: React.FC = () => {
       glowShadow: "0 0 20px rgba(168, 85, 247, 0.45)",
       icon: <Cpu size={16} />,
       details: [
-        "Developed a multi-tenant Inventory Management SaaS platform with RBAC, super admin controls, subscription management, trial onboarding, and billing automation.",
-        "Developed real-time features including live Chat Support, Announcement broadcasting, and a System Log tracking user admin actions using Socket.io.",
-        "Built Email Campaign management with Markdown processing, React Query, template image upload, automated scheduling, and Google OAuth integration.",
-        "Built and delivered production platforms and bespoke CMS solutions (Kokalachi, Kumar Power, Lubricon Specialities, HP Lubricants CFA, Jai Deva Oil Co., SK Jewellers, ARCOS, Encotech, Seven Stars) with Cloudinary image management, SEO optimization, and live integrations in Next.js & React.",
+        "Architected a multi-tenant Inventory Management SaaS end-to-end — tenant isolation, role-based access control (RBAC), super-admin console, subscription plans, trial onboarding, and automated billing.",
+        "Shipped real-time features with Socket.io (live chat support, announcement broadcasting, and an audit-grade System Log of every admin action) plus an Email Campaign module with Markdown templates, scheduled sends, Google OAuth, and React Query.",
+        "Designed a reusable headless-CMS architecture (Next.js App Router, Prisma, PostgreSQL, NextAuth, Cloudinary) and rolled it out across 10 client CMS / admin portals — TGT, ICCI, Counsel India, Encotec, Kumar Power, Kokalachi, Seven Stars, Lubricon, HP Lubricants CFA, and Jai Deva Oil Co. — with section-level page editors, per-page SEO, sitemap/robots control, menu management, and lead inboxes.",
+        "Rebuilt Counsel India's psychology-education platform (40+ pages: courses, counsellor network, blogs, personality & mental-health tests) in Next.js and built its Admin portal with staff RBAC, course/batch catalog, admissions, counsellor directory, lead pipelines, and a configurable personality-test engine.",
+        "Built the official Indian Chamber of Construction Industry (ICCI) website and its CMS — leadership rosters, events, news, membership applications with client- and server-side PDF compression — shipped via GitHub Actions CI/CD.",
+        "Delivered 12 production client websites from design hand-off to deployment — Kumar Power, Kokalachi, Jvaharat, Saanvi Gupta, Prerna, Lubricon, HP Lubricants CFA, Jai Deva Oil Co., SK Jewellers, ARCOS, Encotec, Seven Stars — with SEO, Meta API & live gold-rate integrations, WebGL visuals, and GSAP / Framer Motion interactions.",
+      ],
+      projects: [
+        "Inventory SaaS",
+        "Counsel India + Admin",
+        "ICCI + CMS",
+        "TGT CMS",
+        "Encotec + CMS",
+        "Kumar Power + CMS",
+        "Kokalachi + CMS",
+        "Seven Stars + CMS",
+        "SK Jewellers + Portal",
+        "Jvaharat",
+        "Saanvi Gupta",
+        "Prerna",
+        "Lubricon + CMS",
+        "HP Lubricants CFA + CMS",
+        "Jai Deva Oil Co. + CMS",
+        "ARCOS",
       ],
     },
     {
@@ -272,6 +304,28 @@ export const Experience: React.FC = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {job.projects && (
+                    <div className="job-projects">
+                      <span
+                        className="job-projects-label"
+                        style={{ color: job.borderColor }}
+                      >
+                        Shipped at {job.company}
+                      </span>
+                      <div className="job-projects-list">
+                        {job.projects.map((name) => (
+                          <span
+                            key={name}
+                            className="job-project-chip"
+                            style={{ borderColor: `${job.borderColor}40` }}
+                          >
+                            {name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -316,7 +370,7 @@ export const Experience: React.FC = () => {
                 <span className="stat-label">Tech Companies</span>
               </div>
               <div className="sidebar-stat-item">
-                <span className="stat-number">18+</span>
+                <span className="stat-number">30+</span>
                 <span className="stat-label">Projects Completed</span>
               </div>
             </div>
@@ -379,6 +433,38 @@ export const Experience: React.FC = () => {
 
         .timeline-content {
           padding-left: 48px;
+        }
+
+        .job-projects {
+          margin-top: 18px;
+          padding-top: 14px;
+          border-top: 1px dashed var(--border-color);
+        }
+
+        .job-projects-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          margin-bottom: 10px;
+        }
+
+        .job-projects-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .job-project-chip {
+          font-size: 11.5px;
+          font-weight: 600;
+          color: var(--text-main);
+          background: var(--bg-tertiary);
+          border: 1px solid;
+          border-radius: 100px;
+          padding: 4px 10px;
         }
 
         .experience-sidebar {

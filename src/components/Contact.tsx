@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import { Mail, Check, Copy, Send, Loader2 } from "lucide-react";
 import { gsap } from "gsap";
@@ -51,7 +53,7 @@ export const Contact: React.FC = () => {
 
   // Web3Forms Access Key loaded from environment
   const WEB3FORMS_ACCESS_KEY =
-    (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string) ||
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
     "YOUR_ACCESS_KEY_HERE";
 
   const handleCopyEmail = () => {

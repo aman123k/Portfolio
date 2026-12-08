@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import { gsap } from "gsap";
