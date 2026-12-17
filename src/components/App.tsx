@@ -28,7 +28,9 @@ type Theme = "light" | "dark";
 const THEME_EVENT = "themechange";
 
 const getTheme = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
 
 const subscribeTheme = (cb: () => void) => {
   window.addEventListener(THEME_EVENT, cb);
@@ -50,7 +52,11 @@ function App() {
 
   // Theme lives on <html data-theme>; the inline script in layout.tsx sets it
   // before paint, and this store keeps React in sync without hydration mismatches.
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getTheme,
+    () => "light" as const,
+  );
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -100,7 +106,9 @@ function App() {
       }
     };
 
-    const interactiveElements = document.querySelectorAll("a, button, input, textarea");
+    const interactiveElements = document.querySelectorAll(
+      "a, button, input, textarea",
+    );
     interactiveElements.forEach((el) => {
       el.addEventListener("mouseenter", handleMouseEnter);
       el.addEventListener("mouseleave", handleMouseLeave);

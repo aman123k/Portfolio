@@ -211,8 +211,9 @@ export const Footer: React.FC = () => {
               maxWidth: "320px",
             }}
           >
-            Full Stack Engineer building real-world SaaS platforms, CMS products, and interactive
-            web experiences. Focused on performance, clean architecture, and pixel-perfect UIs.
+            Full Stack Engineer building real-world SaaS platforms, CMS
+            products, and interactive web experiences. Focused on performance,
+            clean architecture, and pixel-perfect UIs.
           </p>
           {/* Social Icons */}
           <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
@@ -286,8 +287,12 @@ export const Footer: React.FC = () => {
                     transition: "color 0.2s ease",
                     opacity: 0.9,
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-primary)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-main)")}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.color = "var(--accent-primary)")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.color = "var(--text-main)")
+                  }
                 >
                   {link.name}
                 </a>
@@ -321,7 +326,9 @@ export const Footer: React.FC = () => {
               color: "var(--text-main)",
             }}
           >
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "4px" }}
+            >
               <span
                 style={{
                   fontSize: "11px",
@@ -349,8 +356,12 @@ export const Footer: React.FC = () => {
                     textDecoration: "none",
                     fontWeight: 600,
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-primary)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "inherit")}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.color = "var(--accent-primary)")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.color = "inherit")
+                  }
                 >
                   sude8920esh@gmail.com
                 </a>

@@ -65,7 +65,10 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    if (WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE" || !WEB3FORMS_ACCESS_KEY) {
+    if (
+      WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE" ||
+      !WEB3FORMS_ACCESS_KEY
+    ) {
       console.warn(
         "Web3Forms Access Key is not configured. Simulating successful form submission.",
       );
@@ -87,7 +90,10 @@ export const Contact: React.FC = () => {
     // Submit payload to Web3Forms API
     const formDataObj = new FormData();
     formDataObj.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formDataObj.append("from_name", `${formData.firstName} ${formData.lastName} (via Website)`);
+    formDataObj.append(
+      "from_name",
+      `${formData.firstName} ${formData.lastName} (via Website)`,
+    );
     formDataObj.append(
       "subject",
       `A new person is trying to hire or contact you through your website!`,
@@ -99,7 +105,10 @@ export const Contact: React.FC = () => {
       "Notice",
       "A new person is trying to hire you or talk with you through your website.",
     );
-    formDataObj.append("Sender Name", `${formData.firstName} ${formData.lastName}`);
+    formDataObj.append(
+      "Sender Name",
+      `${formData.firstName} ${formData.lastName}`,
+    );
     formDataObj.append("Sender Email", formData.email);
     formDataObj.append("Phone Number", formData.phone || "Not provided");
     formDataObj.append("Message", formData.message);
@@ -293,10 +302,18 @@ export const Contact: React.FC = () => {
                 justifyContent: "center",
                 transition: "all 0.25s ease",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-primary)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-highlight)")}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.color = "var(--accent-primary)")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.color = "var(--text-highlight)")
+              }
             >
-              {copied ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+              {copied ? (
+                <Check size={14} color="#10b981" />
+              ) : (
+                <Copy size={14} />
+              )}
             </button>
           </div>
         </div>
@@ -368,7 +385,9 @@ export const Contact: React.FC = () => {
                   type="text"
                   required
                   value={formData.firstName}
-                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, firstName: e.target.value })
+                  }
                   placeholder="John"
                   style={{
                     width: "100%",
@@ -381,8 +400,12 @@ export const Contact: React.FC = () => {
                     outline: "none",
                     transition: "all 0.3s ease",
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = "var(--accent-primary)")}
-                  onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                  onFocus={(e) =>
+                    (e.target.style.borderColor = "var(--accent-primary)")
+                  }
+                  onBlur={(e) =>
+                    (e.target.style.borderColor = "var(--border-color)")
+                  }
                 />
               </div>
 
@@ -404,7 +427,9 @@ export const Contact: React.FC = () => {
                   type="text"
                   required
                   value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, lastName: e.target.value })
+                  }
                   placeholder="Doe"
                   style={{
                     width: "100%",
@@ -417,8 +442,12 @@ export const Contact: React.FC = () => {
                     outline: "none",
                     transition: "all 0.3s ease",
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = "var(--accent-primary)")}
-                  onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                  onFocus={(e) =>
+                    (e.target.style.borderColor = "var(--accent-primary)")
+                  }
+                  onBlur={(e) =>
+                    (e.target.style.borderColor = "var(--border-color)")
+                  }
                 />
               </div>
             </div>
@@ -442,7 +471,9 @@ export const Contact: React.FC = () => {
                 type="email"
                 required
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
                 placeholder="john@example.com"
                 style={{
                   width: "100%",
@@ -455,8 +486,12 @@ export const Contact: React.FC = () => {
                   outline: "none",
                   transition: "all 0.3s ease",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--accent-primary)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                onFocus={(e) =>
+                  (e.target.style.borderColor = "var(--accent-primary)")
+                }
+                onBlur={(e) =>
+                  (e.target.style.borderColor = "var(--border-color)")
+                }
               />
             </div>
 
@@ -478,7 +513,9 @@ export const Contact: React.FC = () => {
               <input
                 type="tel"
                 value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
                 placeholder="+1 (555) 000-0000"
                 style={{
                   width: "100%",
@@ -491,8 +528,12 @@ export const Contact: React.FC = () => {
                   outline: "none",
                   transition: "all 0.3s ease",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--accent-primary)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                onFocus={(e) =>
+                  (e.target.style.borderColor = "var(--accent-primary)")
+                }
+                onBlur={(e) =>
+                  (e.target.style.borderColor = "var(--border-color)")
+                }
               />
             </div>
 
@@ -515,7 +556,9 @@ export const Contact: React.FC = () => {
                 required
                 rows={4}
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, message: e.target.value })
+                }
                 placeholder="Type your message here..."
                 style={{
                   width: "100%",
@@ -529,8 +572,12 @@ export const Contact: React.FC = () => {
                   resize: "vertical",
                   transition: "all 0.3s ease",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--accent-primary)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                onFocus={(e) =>
+                  (e.target.style.borderColor = "var(--accent-primary)")
+                }
+                onBlur={(e) =>
+                  (e.target.style.borderColor = "var(--border-color)")
+                }
               />
             </div>
 
@@ -559,7 +606,8 @@ export const Contact: React.FC = () => {
               onMouseEnter={(e) => {
                 if (!submitting) {
                   e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.boxShadow = "0 12px 24px rgba(255, 122, 0, 0.35)";
+                  e.currentTarget.style.boxShadow =
+                    "0 12px 24px rgba(255, 122, 0, 0.35)";
                 }
               }}
               onMouseLeave={(e) => {

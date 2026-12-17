@@ -47,7 +47,7 @@ const PROJECTS: Project[] = [
     desc: "Rebuilt a psychology-education platform serving 200,000+ learners: 40+ pages covering courses, counsellor network, blogs, podcasts, and interactive personality & mental-health tests. All content and SEO come from a custom admin API.",
     tech: ["Next.js", "TypeScript", "REST APIs", "Dynamic SEO"],
     github: `${TGT_GH}/counselIndia`,
-    demo: "https://counsel-india.vercel.app/",
+    demo: "https://www.counselindia.com/",
     image: "/counselindia.webp",
   },
   {
@@ -69,6 +69,8 @@ const PROJECTS: Project[] = [
     desc: "Admin & CMS portal with staff RBAC, course/batch catalog, admissions, counsellor directory, lead pipelines, blog & page-SEO management, and a configurable personality-test engine.",
     tech: ["Next.js", "Prisma", "PostgreSQL", "Cloudinary", "jsPDF"],
     github: `${TGT_GH}/admin-counselIndia`,
+    demo: "https://admin.counselindia.com/",
+    image: "/counselindia-admin.webp",
   },
   {
     title: "ICCI CMS",
@@ -561,13 +563,15 @@ export const Projects: React.FC = () => {
     >
       {/* Heading + filters */}
       <div className="pj-head">
-        <span className="pj-eyebrow">Selected work · {PROJECTS.length} projects</span>
+        <span className="pj-eyebrow">
+          Selected work · {PROJECTS.length} projects
+        </span>
         <h2 className="pj-heading">
           My <span className="text-gradient">Projects</span>
         </h2>
         <p className="pj-sub">
-          Production SaaS, headless CMS platforms, and client websites shipped end-to-end, plus a
-          few personal builds.
+          Production SaaS, headless CMS platforms, and client websites shipped
+          end-to-end, plus a few personal builds.
         </p>
 
         <div className="pj-filters" role="tablist" aria-label="Project type">
@@ -597,7 +601,11 @@ export const Projects: React.FC = () => {
       {/* Footer actions */}
       <div className="pj-footer">
         {hiddenCount > 0 && (
-          <button type="button" className="pj-more" onClick={() => setExpanded(true)}>
+          <button
+            type="button"
+            className="pj-more"
+            onClick={() => setExpanded(true)}
+          >
             Show {hiddenCount} more
           </button>
         )}
